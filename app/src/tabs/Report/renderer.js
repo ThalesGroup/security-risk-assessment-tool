@@ -45,7 +45,7 @@ const getSeverityColor = (level) => {
    
     const chartElement = document.getElementById('riskChart');
     const chartData = {
-        labels: ['Accept', 'Transfer', 'Mitigate'],
+        labels: ['Not defined', 'Avoid', 'Transfer', 'Mitigate', 'Accept'],
         datasets: [
           {
             label: 'Low',
@@ -327,11 +327,11 @@ const getSeverityColor = (level) => {
 
 
                 let totalCost = 0;
-                const lowRisk = [0,0,0];
-                const medRisk = [0,0,0];
-                const highRisk = [0,0,0];
-                const criticalRisk = [0,0,0];
-                const dataIndex = {'Accept': 0, 'Transfer': 1, 'Mitigate': 2}
+                const lowRisk = [0,0,0,0,0];
+                const medRisk = [0,0,0,0,0];
+                const highRisk = [0,0,0,0,0];
+                const criticalRisk = [0,0,0,0,0];
+                const dataIndex = {'': 0, 'Avoid': 1, 'Transfer': 2, 'Mitigate': 3, 'Accept': 4}
                 Risk.forEach((risk) => {
                     const { residualRiskLevel, riskMitigation, riskManagementDecision } = risk;
                     const idx = dataIndex[riskManagementDecision];
