@@ -334,24 +334,24 @@ const getSeverityColor = (level) => {
                 const dataIndex = {'Accept': 0, 'Transfer': 1, 'Mitigate': 2, '': 3}
                 Risk.forEach((risk) => {
                     const { residualRiskLevel, riskMitigation, riskManagementDecision } = risk;
-                    const idx = dataIndex[riskManagementDecision || ''];
-                    const count = (counts) => { if (idx !== undefined) counts[idx] += 1; };
+                    const idx = dataIndex[riskManagementDecision];
+                    // if (idx == null || idx == undefined) return; 
                     switch (residualRiskLevel){
                       case 'Critical':
                         sortedRisk['critical'].push(risk);
-                        count(criticalRisk);
+                        criticalRisk[idx] += 1;
                         break;
                       case 'High':
                         sortedRisk['high'].push(risk);
-                        count(highRisk);
+                        highRisk[idx] += 1;
                         break;
                       case 'Medium':
                         sortedRisk['medium'].push(risk);
-                        count(medRisk);
+                        medRisk[idx] += 1;
                         break;
                       case 'Low':
                         sortedRisk['low'].push(risk);
-                        count(lowRisk);
+                        lowRisk[idx] += 1;
                         break;
                     }
 
