@@ -45,7 +45,7 @@ const getSeverityColor = (level) => {
    
     const chartElement = document.getElementById('riskChart');
     const chartData = {
-        labels: ['Accept', 'Transfer', 'Mitigate'],
+        labels: ['Accept', 'Transfer', 'Mitigate', 'Not defined'],
         datasets: [
           {
             label: 'Low',
@@ -327,31 +327,31 @@ const getSeverityColor = (level) => {
 
 
                 let totalCost = 0;
-                const lowRisk = [0,0,0];
-                const medRisk = [0,0,0];
-                const highRisk = [0,0,0];
-                const criticalRisk = [0,0,0];
-                const dataIndex = {'Accept': 0, 'Transfer': 1, 'Mitigate': 2}
+                const lowRisk = [0,0,0,0];
+                const medRisk = [0,0,0,0];
+                const highRisk = [0,0,0,0];
+                const criticalRisk = [0,0,0,0];
+                const dataIndex = {'Accept': 0, 'Transfer': 1, 'Mitigate': 2, '': 3}
                 Risk.forEach((risk) => {
                     const { residualRiskLevel, riskMitigation, riskManagementDecision } = risk;
-                    const idx = dataIndex[riskManagementDecision];
-                    // if (idx == null || idx == undefined) return; 
+                    const idx = dataIndex[riskManagementDecision || ''];
+                    const count = (counts) => { if (idx !== undefined) counts[idx] += 1; };
                     switch (residualRiskLevel){
                       case 'Critical':
                         sortedRisk['critical'].push(risk);
-                        criticalRisk[idx] += 1;
+                        count(criticalRisk);
                         break;
                       case 'High':
                         sortedRisk['high'].push(risk);
-                        highRisk[idx] += 1;
+                        count(highRisk);
                         break;
                       case 'Medium':
                         sortedRisk['medium'].push(risk);
-                        medRisk[idx] += 1;
+                        count(medRisk);
                         break;
                       case 'Low':
                         sortedRisk['low'].push(risk);
-                        lowRisk[idx] += 1;
+                        count(lowRisk);
                         break;
                     }
 
