@@ -29,8 +29,21 @@ const onIpc = (channel, data) => {
   ipcRenderer.on(channel, (_event, ...args) => data(...args));
 };
 
+// The main process sends 'project:load' on dom-ready, but each tab registers its listener only
+// after awaiting its render IPC call. Capture the message here (the preload runs before any page
+// script) and replay it to listeners that register late, so the data is never lost.
+let lastProjectLoad = null;
+const projectLoadListeners = [];
+ipcRenderer.on('project:load', (_event, ...args) => {
+  lastProjectLoad = args;
+  projectLoadListeners.forEach((listener) => listener(...args));
+});
+
 contextBridge.exposeInMainWorld('project', {
-  load: (data) => { onIpc('project:load', data); },
+  load: (listener) => {
+    projectLoadListeners.push(listener);
+    if (lastProjectLoad) listener(...lastProjectLoad);
+  },
   iteration: (iteration) => { onIpc('project:iteration', iteration); },
 });
 
