@@ -130,6 +130,7 @@
         "@xmldom/xmldom": "^0.8.15",
         "http-cache-semantics": "^4.3.0",
         "minimatch": "^11.0.10",
+        "semver": "7.8.6",
         "app-builder-lib": {
             "@noble/hashes": "^1.8.0",
             "undici": "^7.30.1"
