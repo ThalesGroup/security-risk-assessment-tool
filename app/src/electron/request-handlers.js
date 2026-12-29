@@ -320,8 +320,7 @@ const validateClasses = () => {
         !found ||
         !found.supportingAssetRef.includes(supportingAssetRef) ||
         !checkSupportingAssetRefArray(found.supportingAssetRef) || 
-        found.vulnerabilityName === '' || 
-        found.vulnerabilityDescription === ''
+        found.vulnerabilityName === ''
       ) return false
       return true
     };
@@ -408,26 +407,20 @@ const validateClasses = () => {
 
   const validateVulnerabilitiesTab = () => {
     const invalidVulsName = [];
-    const invalidVulsDescription = [];
     const invalidVulsSA = [];
     const invalidVulsCVE = [];
 
     let message = '';
     for(let i=0; i<Vulnerability.length; i++) {
     
-      const { cveScore, supportingAssetRef, vulnerabilityDescription, vulnerabilityName, vulnerabilityId } = Vulnerability[i];
+      const { cveScore, supportingAssetRef, vulnerabilityName, vulnerabilityId } = Vulnerability[i];
       const invalidCVEScore = cveScore < 0 || cveScore > 10;
       const noCVEScore = cveScore === null;
       const noSupportingAssetRef = supportingAssetRef.length === 0;
-      const noVulnerabilityDescription =  !vulnerabilityDescription;
       const noVulnerabilityName = !vulnerabilityName;
 
       if (noVulnerabilityName || vulnerabilityName =='') {
         invalidVulsName.push(vulnerabilityId);
-      }
-
-      if (noVulnerabilityDescription || vulnerabilityDescription == '') {
-        invalidVulsDescription.push(vulnerabilityId);
       }
 
       if ( noSupportingAssetRef || !checkSupportingAssetRefArray(supportingAssetRef)) {
@@ -440,22 +433,22 @@ const validateClasses = () => {
 
     }
 
-    if (invalidVulsName.length || invalidVulsDescription.length || invalidVulsSA.length || invalidVulsCVE.length) {
+    if (invalidVulsName.length || invalidVulsSA.length || invalidVulsCVE.length) {
       message += `${errorMessages['vulnerabilitiesHeader']}`
     }
     if (invalidVulsName.length) {
-      message += `${errorMessages['vulnerabilitiesName']}${invalidVulsName.length}\n${errorMessages['vulnerabilityIDs']}${invalidVulsName.join(',')}\n\n`
-    }
-    if (invalidVulsDescription.length) {
-      message += `${errorMessages['vulnerabilitiesDescription']}${invalidVulsDescription.length}\n${errorMessages['vulnerabilityIDs']}${invalidVulsDescription.join(',')}\n\n`
+      message += `${errorMessages['vulnerabilitiesName']}${invalidVulsName.length}\n
+        ${errorMessages['vulnerabilityIDs']}${invalidVulsName.join(',')}\n\n`
     }
     if (invalidVulsSA.length) {
-      message += `${errorMessages['vulnerabilitiesSA']}${invalidVulsSA.length}\n${errorMessages['vulnerabilityIDs']}${invalidVulsSA.join(',')}\n\n`
+      message += `${errorMessages['vulnerabilitiesSA']}${invalidVulsSA.length}\n
+        ${errorMessages['vulnerabilityIDs']}${invalidVulsSA.join(',')}\n\n`
     }
     if (invalidVulsCVE.length) {
-      message += `${errorMessages['vulnerabilitiesCVE']}${invalidVulsCVE.length}\n${errorMessages['vulnerabilityIDs']}${invalidVulsCVE.join(',')}\n\n`
+      message += `${errorMessages['vulnerabilitiesCVE']}${invalidVulsCVE.length}\n
+        ${errorMessages['vulnerabilityIDs']}${invalidVulsCVE.join(',')}\n\n`
     }
-    return {status: invalidVulsName.length + invalidVulsDescription.length + invalidVulsSA.length + invalidVulsCVE.length, error: message};
+    return {status: invalidVulsName.length + invalidVulsSA.length + invalidVulsCVE.length, error: message};
   };
 
   const {status: welcomeInvalid, error: welcomeError} = validateWelcomeTab();
