@@ -144,6 +144,13 @@ const getSeverityColor = (level) => {
         return vulnerabilitiesData.find((v) => v.vulnerabilityId === getCurrentVulnerabilityId());
     };
 
+    const validateVulnerabilityID = (value) => {
+        const invalid = value !== '' && !/^[A-Z]+-/.test(value);
+        $('label[for="vulnerability__CVE"]').css('color', invalid ? ERROR_COLOR : DEFAULT_TEXT_COLOR);
+        $('input[name="vulnerability__CVE"]').css('border', invalid ? `3px solid ${ERROR_COLOR}` : '');
+        if (invalid) console.warn(`Vulnerability ${getCurrentVulnerabilityId()}: ID "${value}" should start with capital letters followed by "-"`);
+    };
+    
     const validateCVEScore = (cveScore) => {
         if (cveScore < 0 || cveScore > 10) $('input[name="vulnerability__scoring"]').css('border', `1px solid ${ERROR_COLOR}`);
         else $('input[name="vulnerability__scoring"]').css('border', 'none');
@@ -246,6 +253,7 @@ const getSeverityColor = (level) => {
         $('#vulnerability__trackingID').val(vulnerabilityTrackingID);
         vulnerabilityURL(vulnerabilityTrackingURI);
         $('#vulnerability__CVE').val(vulnerabilityCVE);
+        validateVulnerabilityID(vulnerabilityCVE);
         $('select[id="vulnerability__family"]').val(!vulnerabilityFamily ? '' : vulnerabilityFamily);
         hugerte.get('vulnerability__details').setContent(vulnerabilityDescription);
         $("#vulnerability__details__id").prop('style',`color:${vulnerabilityDescription ? DEFAULT_TEXT_COLOR : ERROR_COLOR}`)
@@ -576,6 +584,7 @@ const getSeverityColor = (level) => {
     $('input[name="vulnerability__CVE"]').on('change', (e) => {
         let vulnerability = vulnerabilitiesData.find((v) => v.vulnerabilityId === getCurrentVulnerabilityId());
         vulnerability.vulnerabilityCVE = e.target.value;
+        validateVulnerabilityID(e.target.value);
         validatePreviousVulnerability(getCurrentVulnerabilityId());
     });
 

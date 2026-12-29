@@ -267,3 +267,27 @@ span{
     transform: translateX(-50%) translateY(0);
     transition-delay: 0s;
 }
+
+.id-label-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2%;
+}
+
+.id-label-row label {
+    margin: 0;
+}
+
+.id-label-row .info-tooltip {
+    top: 0;
+}
+
+.id-label-row .info-tooltip__popup {
+    box-sizing: border-box;
+    width: 271px;
+}
+
+.id-label-row .nowrap {
+    white-space: nowrap;
+}
