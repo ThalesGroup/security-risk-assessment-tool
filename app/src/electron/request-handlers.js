@@ -437,16 +437,13 @@ const validateClasses = () => {
       message += `${errorMessages['vulnerabilitiesHeader']}`
     }
     if (invalidVulsName.length) {
-      message += `${errorMessages['vulnerabilitiesName']}${invalidVulsName.length}\n
-        ${errorMessages['vulnerabilityIDs']}${invalidVulsName.join(',')}\n\n`
+      message += `${errorMessages['vulnerabilitiesName']}${invalidVulsName.length}\n        ${errorMessages['vulnerabilityIDs']}${invalidVulsName.join(',')}\n\n`
     }
     if (invalidVulsSA.length) {
-      message += `${errorMessages['vulnerabilitiesSA']}${invalidVulsSA.length}\n
-        ${errorMessages['vulnerabilityIDs']}${invalidVulsSA.join(',')}\n\n`
+      message += `${errorMessages['vulnerabilitiesSA']}${invalidVulsSA.length}\n        ${errorMessages['vulnerabilityIDs']}${invalidVulsSA.join(',')}\n\n`
     }
     if (invalidVulsCVE.length) {
-      message += `${errorMessages['vulnerabilitiesCVE']}${invalidVulsCVE.length}\n
-        ${errorMessages['vulnerabilityIDs']}${invalidVulsCVE.join(',')}\n\n`
+      message += `${errorMessages['vulnerabilitiesCVE']}${invalidVulsCVE.length}\n        ${errorMessages['vulnerabilityIDs']}${invalidVulsCVE.join(',')}\n\n`
     }
     return {status: invalidVulsName.length + invalidVulsSA.length + invalidVulsCVE.length, error: message};
   };
