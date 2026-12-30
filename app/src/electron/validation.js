@@ -16,7 +16,6 @@ const errorMessages = {
     'riskIDs' :'- Affected Risk IDs: ',
     'vulnerabilitiesHeader' : 'Vulnerabilities Tab:\n',
     'vulnerabilitiesName' : '- There are vulnerabilities with an empty name. Total: ',
-    'vulnerabilitiesDescription' : '- There are vulnerabilities with an empty description. Total: ',
     'vulnerabilitiesSA' : '- There are vulnerabilities with incomplete or invalid Supporting Assets. Total: ',
     'vulnerabilitiesCVE' : '- There are vulnerabilities with an invalid CVE score. Total: ',
     'vulnerabilities' : '- There are vulnerabilities with incomplete or invalid fields. Total: ',

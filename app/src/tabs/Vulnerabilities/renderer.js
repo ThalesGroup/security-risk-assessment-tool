@@ -72,13 +72,11 @@ const getSeverityColor = (level) => {
     tableOptions.columns[vulNameIndex].formatter = (cell) => {
         const rowData = cell.getRow().getData();
         const supportingAssetRef = rowData.supportingAssetRef
-        const vulnerabilityDescription = rowData.vulnerabilityDescription
         const vulnerabilityName = rowData.vulnerabilityName
         if (
             supportingAssetsData.length === 0 || 
             supportingAssetRef.length === 0 || 
             !checkSupportingAssetRefArray(supportingAssetRef) || 
-            vulnerabilityDescription === '' || 
             vulnerabilityName === ''
         ) {
             cell.getElement().style.color = ERROR_COLOR;
@@ -205,16 +203,14 @@ const getSeverityColor = (level) => {
       };
     
     const validateVulnerabilityName = (vulnerability) => {
-        const { supportingAssetRef, vulnerabilityDescription, vulnerabilityName, vulnerabilityId } = vulnerability; 
+        const { supportingAssetRef, vulnerabilityName, vulnerabilityId } = vulnerability; 
         $("#select__refs__id").prop('style',`color:${supportingAssetRef.length && checkSupportingAssetRefArray(supportingAssetRef) ? DEFAULT_TEXT_COLOR : ERROR_COLOR}`);
-        $("#vulnerability__details__id").prop('style',`color:${vulnerabilityDescription ? DEFAULT_TEXT_COLOR : ERROR_COLOR}`);
         $("#vulnerability__name__id").prop('style',`color:${vulnerabilityName !== '' ? DEFAULT_TEXT_COLOR : ERROR_COLOR}`);
         $("#vulnerability__name").prop('style',`border:${vulnerabilityName !== '' ? 'none' : '3px solid ' + ERROR_COLOR}`);
 
         if (supportingAssetsData.length === 0 
             || supportingAssetRef.length === 0
             || !checkSupportingAssetRefArray(supportingAssetRef)
-            || vulnerabilityDescription === ''
             || vulnerabilityName === '') vulnerabilitiesTable.getRow(vulnerabilityId).getCell('vulnerabilityName').getElement().style.color = ERROR_COLOR;
         else vulnerabilitiesTable.getRow(vulnerabilityId).getCell('vulnerabilityName').getElement().style.color = DEFAULT_TEXT_COLOR;
     };
@@ -256,7 +252,6 @@ const getSeverityColor = (level) => {
         validateVulnerabilityID(vulnerabilityCVE);
         $('select[id="vulnerability__family"]').val(!vulnerabilityFamily ? '' : vulnerabilityFamily);
         hugerte.get('vulnerability__details').setContent(vulnerabilityDescription);
-        $("#vulnerability__details__id").prop('style',`color:${vulnerabilityDescription ? DEFAULT_TEXT_COLOR : ERROR_COLOR}`)
 
         if (!Number.isInteger(cveScore) && cveScore.toString().split('.')[1].length > 1) {
             $('#vulnerability__scoring').val(Number.parseFloat(cveScore).toFixed(1));

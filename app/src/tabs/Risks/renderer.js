@@ -355,8 +355,7 @@ function enableInteract(){
         !found ||
         !found.supportingAssetRef.includes(supportingAssetRef) ||
         !checkSupportingAssetRefArray(found.supportingAssetRef) || 
-        found.vulnerabilityName === '' || 
-        found.vulnerabilityDescription === ''
+        found.vulnerabilityName === ''
       ) return false
       return true
     };
