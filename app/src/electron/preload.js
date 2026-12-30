@@ -29,8 +29,18 @@ const onIpc = (channel, data) => {
   ipcRenderer.on(channel, (_event, ...args) => data(...args));
 };
 
+let lastProjectLoad = null;
+const projectLoadListeners = [];
+ipcRenderer.on('project:load', (_event, ...args) => {
+  lastProjectLoad = args;
+  projectLoadListeners.forEach((listener) => listener(...args));
+});
+
 contextBridge.exposeInMainWorld('project', {
-  load: (data) => { onIpc('project:load', data); },
+  load: (listener) => {
+    projectLoadListeners.push(listener);
+    if (lastProjectLoad) listener(...lastProjectLoad);
+  },
   iteration: (iteration) => { onIpc('project:iteration', iteration); },
 });
 

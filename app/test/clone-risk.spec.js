@@ -17,7 +17,14 @@ const launchIsolatedApp = async (prefix) => {
     args: [`--user-data-dir=${userDataDir}`, path.join(__dirname, '..')],
   });
   const page = await electronApp.firstWindow();
+  await page.waitForLoadState('domcontentloaded');
+  await page.waitForSelector(RISKS_TAB, { timeout: 60000 });
   return { electronApp, page, userDataDir };
+};
+
+const openRisksTab = async (page) => {
+  await page.click(RISKS_TAB);
+  await page.waitForSelector('#risks__table .tabulator-row', { timeout: 60000 });
 };
 
 const closeApp = async (electronApp, userDataDir) => {
@@ -49,9 +56,9 @@ test.describe('Risk clone - checkbox gating', () => {
   let userDataDir;
 
   test.beforeAll(async () => {
+    test.setTimeout(120000);
     ({ electronApp, page, userDataDir } = await launchIsolatedApp('isra-clone-'));
-    await page.click(RISKS_TAB);
-    await page.waitForSelector('#risks__table .tabulator-row');
+    await openRisksTab(page);
   });
 
   test.afterAll(async () => {
@@ -98,6 +105,7 @@ test.describe('Risk clone - project version', () => {
   let userDataDir;
 
   test.beforeAll(async () => {
+    test.setTimeout(120000);
     ({ electronApp, page, userDataDir } = await launchIsolatedApp('isra-version-'));
   });
 
@@ -158,9 +166,9 @@ test.describe('Risk clone - sort setting', () => {
   let userDataDir;
 
   test.beforeAll(async () => {
+    test.setTimeout(120000);
     ({ electronApp, page, userDataDir } = await launchIsolatedApp('isra-sort-'));
-    await page.click(RISKS_TAB);
-    await page.waitForSelector('#risks__table .tabulator-row');
+    await openRisksTab(page);
   });
 
   test.afterAll(async () => {
