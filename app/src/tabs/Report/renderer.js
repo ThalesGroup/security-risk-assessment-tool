@@ -239,8 +239,7 @@ const getSeverityColor = (level) => {
             !found ||
             !found.supportingAssetRef.includes(supportingAssetRef) ||
             !checkSupportingAssetRefArray(found.supportingAssetRef) || 
-            found.vulnerabilityName === '' || 
-            found.vulnerabilityDescription === ''
+            found.vulnerabilityName === ''
           ) return false
           return true
         };
@@ -419,4 +418,3 @@ const getSeverityColor = (level) => {
       window.israreport.fetchedContent(false);
       alert('Failed to load report tab');    }
 })();
-

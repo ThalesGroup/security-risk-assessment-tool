@@ -1484,7 +1484,9 @@
           }
         },
         "required": [
-          "vulnerabilityId"
+          "vulnerabilityId",
+          "vulnerabilityName",
+          "cveScore"
         ]
       }
     }
