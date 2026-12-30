@@ -1432,6 +1432,7 @@
           "vulnerabilityCVE": {
             "default": "",
             "description": "Vulnerability ID: officially assigned identifier, preferably a CVE (e.g. CVE-2025-12345), or EUVD, GCVE or GHSA",
+            "errorMessage": "Vulnerability ID is not valid",
             "type": "string"
           },
           "cveScore": {
