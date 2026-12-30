@@ -1431,10 +1431,9 @@
           },
           "vulnerabilityCVE": {
             "default": "",
-            "description": "CVSS:2.0/AV:?/AC:?/Au:?/C:?/I:?/A:?/E:?/RL:?/RC:? or CVSS:3.?/AV:?/AC:?/PR:?/UI:?/S:?/C:?/I:?/A:?/E:?/RL:?/RC:?",
-            "errorMessage": "CVSS vector is invalid",
-            "type": "string",
-            "format": "vectorString"
+            "description": "Vulnerability ID: officially assigned identifier, preferably a CVE (e.g. CVE-2025-12345), or EUVD, GCVE or GHSA",
+            "errorMessage": "Vulnerability ID is not valid",
+            "type": "string"
           },
           "cveScore": {
             "type": [
